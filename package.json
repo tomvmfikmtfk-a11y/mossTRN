@@ -1,0 +1,13 @@
+{
+  "name": "sorular-sitesi",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "cookie-session": "^2.1.0",
+    "express": "^4.21.2",
+    "google-auth-library": "^9.15.0",
+    "pg": "^8.13.1"
+  }
+}

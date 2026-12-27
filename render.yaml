@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: sorular-sitesi
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: QUESTION_PASSWORD
+        sync: false
