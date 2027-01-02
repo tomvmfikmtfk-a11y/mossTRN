@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mükemmel Ötesi Şahane Sorular Sitesi</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async></script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="out">
+<svg hidden><symbol id="i-q" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 16h-2v-2h2zm1.3-6.6c-.9.7-1.3 1.1-1.3 2.1h-2c0-1.9.9-2.7 1.8-3.4.7-.6 1.2-1 1.2-1.9a2 2 0 00-4 0H8a4 4 0 118 0c0 1.5-.8 2.3-1.7 3.2z"/></symbol><symbol id="i-rank" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 10h5v11H3zM9.5 3h5v18h-5zM16 13h5v8h-5z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 4h16a2 2 0 012 2v10a2 2 0 01-2 2H9l-5 4v-4a2 2 0 01-2-2V6a2 2 0 012-2z"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M20 7h-2.2A3 3 0 0012 4.5 3 3 0 006.2 7H4a1 1 0 00-1 1v3h8V7h2v4h8V8a1 1 0 00-1-1zM4 13v7a1 1 0 001 1h6v-8zm9 8h6a1 1 0 001-1v-7h-7z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 4l1.8 3.8 4.2.5-3.1 2.9.8 4.1-3.7-2-3.7 2 .8-4.1L6 10.300l4.200-.5z"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M19.4 13a7.7 7.7 0 000-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 00-1.7-1L15 3h-4l-.4 2.9a7.3 7.3 0 00-1.7 1l-2.5-1-2 3.5L6.6 11a7.7 7.7 0 000 2l-2.1 1.6 2 3.5 2.5-1a7.3 7.3 0 001.7 1L11 21h4l.4-2.9a7.3 7.3 0 001.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z"/></symbol><symbol id="i-fire" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2s1 3-2 6-5 5-5 8a7 7 0 0014 0c0-3-2-5-2-5s0 2-2 3c1-4-1-9-3-12z"/></symbol></svg>
+<header class="top">
+  <h1>Mükemmel Ötesi Şahane Sorular Sitesi</h1>
+  <div class="chips" id="chips" hidden>
+    <span class="chip fire" title="Günlük seri"><svg aria-hidden="true"><use href="#i-fire"/></svg><b id="streak">0</b></span>
+    <span class="chip gold" title="Puan"><svg aria-hidden="true"><use href="#i-coin"/></svg><b id="pts">0</b></span>
+    <button id="goSettings" class="icon" aria-label="Ayarlar"><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
+  </div>
+</header>
+<main>
+<p id="msg" role="status" hidden></p>
+<section id="login" hidden><h2>Oyuna katıl!</h2><p>Google hesabınla oturum aç ya da kayıt ol.</p><div id="gbtn"></div></section>
+
+<div class="screen" id="qs">
+  <div class="days" id="days" title="7 günlük seri"></div>
+  <div id="play" hidden>
+    <section><small id="kind"></small><div id="question"></div><small id="author"></small></section>
+    <div class="tiles" id="tiles"></div>
+    <button class="big" id="next">Devam</button>
+  </div>
+  <p id="empty"></p>
+</div>
+
+<div class="screen" id="rank" hidden>
+  <h2>Sıralama</h2>
+  <select id="period" aria-label="Sıralama dönemi"><option value="all">Genel</option><option value="day">Bugün</option><option value="week">Bu hafta</option><option value="month">Bu ay</option></select>
+  <section><table id="board"></table></section>
+  <small>Ödüller (1. / 2. / 3.): haftalık 15 / 5 / 2, aylık 30 / 5 / 2 puan.</small>
+</div>
+
+<div class="screen" id="chat" hidden>
+  <h2>Sohbet</h2><small id="chatInfo"></small>
+  <div id="chatBox" aria-live="polite"></div>
+  <form id="chatForm"><input id="chatText" placeholder="Mesaj yaz" maxlength="300" autocomplete="off" required><button class="big">Gönder</button></form>
+</div>
+
+<div class="screen" id="rewards" hidden>
+  <h2>Görev</h2><section id="mission"></section>
+  <h2>Sandıklar</h2><div class="chests" id="chestList"></div>
+  <form id="giftForm"><h2>Ödül Gönder</h2>
+    <select id="giftWho" aria-label="Kime"></select>
+    <select id="giftType" aria-label="Sandık türü"><option value="random">Rastgele sandık</option><option value="normal">Normal (3 puan)</option><option value="destansi">Destansı (6 puan)</option><option value="efsanevi">Efsanevi (10 puan)</option><option value="mitik">Mitik (12 puan)</option></select>
+    <input id="giftCode" type="password" placeholder="Puan Kodu" aria-label="Puan Kodu" required>
+    <button class="big">Sandık gönder</button>
+  </form>
+  <h2>Geçmiş</h2><div id="rewardList"></div>
+</div>
+
+<div class="screen" id="points" hidden>
+  <div class="balance"><b id="balance">0</b>puanın var</div>
+  <form id="sendForm"><h2>Puan Gönder</h2><select id="sendWho" aria-label="Kime" required></select><input id="sendAmount" type="number" min="1" placeholder="Kaç puan?" required><button class="big">Puan gönder</button></form>
+  <form id="mailForm"><h2>Puan Al</h2>
+    <input id="mailAmount" type="number" min="1" placeholder="Kaç puan istiyorsun?" required>
+    <button class="big">E-posta gönder</button>
+    <button type="button" id="mailApp">Başka posta uygulamasıyla gönder</button>
+    <small>Hazır bir e-posta açılır, Gönder’e basman yeterli.</small>
+  </form>
+  <form id="codeForm"><h2>Kodla puan al</h2>
+    <input id="pointCode" type="password" placeholder="Puan Kodu" aria-label="Puan Kodu" required>
+    <input id="pointAmount" type="number" min="1" max="100" placeholder="Miktar (en fazla 100)" required>
+    <button class="big">Puanı al</button>
+    <select id="myChest" aria-label="Sandık türü"></select>
+    <button type="button" id="getChest" class="big">Sandık al</button>
+  </form>
+</div>
+
+<div class="screen" id="settings" hidden>
+  <h2>Ayarlar</h2>
+  <section class="person"><strong id="me"></strong><button id="out" class="small">Çıkış yap</button></section>
+  <div class="menu">
+    <button id="sound">Ses: açık</button><button id="goAdd">Soru Oluştur</button><button id="goDel">Soru Sil</button>
+    <button id="goRecord">Rekor Sil</button><button id="goBan" class="danger">Banla</button><button id="goClear" class="danger">Sohbeti Temizle</button>
+  </div>
+  <form id="reportForm"><h2>Bildir</h2>
+    <select id="reportWho" aria-label="Kişi" required></select>
+    <textarea id="reportReason" maxlength="300" placeholder="Neden bildiriyorsun?" required></textarea>
+    <button class="big">Bildir</button>
+  </form>
+</div>
+
+<div class="screen" id="add" hidden>
+  <form id="form">
+    <h2>Soru Oluştur</h2>
+    <input id="pw" type="password" placeholder="Soru Kodu" aria-label="Soru Kodu" required>
+    <div id="items"></div>
+    <button type="button" id="addItem">+ Bir soru daha ekle</button>
+    <button class="big">Oluştur</button>
+  </form>
+  <template id="tpl"><fieldset>
+    <select class="type" aria-label="Soru türü"><option value="choice">Şıklı soru</option><option value="text">Yazılı soru (tek kelime)</option><option value="poll">Anket (doğru cevabı yok)</option></select>
+    <textarea class="text" placeholder="Sorunuz" maxlength="500" required></textarea>
+    <input class="opt" placeholder="A şıkkı" maxlength="500" required><input class="opt" placeholder="B şıkkı" maxlength="500" required>
+    <input class="opt" placeholder="C şıkkı" maxlength="500" required><input class="opt" placeholder="D şıkkı" maxlength="500" required>
+    <select class="correct" aria-label="Doğru cevap"><option value="0">Doğru cevap: A</option><option value="1">Doğru cevap: B</option><option value="2">Doğru cevap: C</option><option value="3">Doğru cevap: D</option></select>
+    <input class="answer" placeholder="Doğru cevap (tek kelime)" maxlength="40" pattern="\s*\S+\s*" title="Tek kelime yaz">
+    <small class="hint"></small>
+    <button type="button" class="del">Bu soruyu kaldır</button>
+  </fieldset></template>
+</div>
+<div class="screen" id="del" hidden>
+  <form id="delForm"><h2>Soru Sil</h2>
+    <input id="delCode" type="password" placeholder="Silme Kodu" aria-label="Silme Kodu" required>
+    <button class="big">Soruları göster</button>
+  </form>
+  <div id="delList"></div>
+</div>
+<div class="screen" id="admin" hidden>
+  <form id="adminForm"><h2 id="adminTitle"></h2><input id="adminCode" type="password" required><button class="big" id="adminGo"></button></form>
+  <div id="adminList"></div>
+</div>
+</main>
+<nav class="tabs"><button data-tab="qs" aria-pressed="true"><svg aria-hidden="true"><use href="#i-q"/></svg>Sorular</button><button data-tab="rank" aria-pressed="false"><svg aria-hidden="true"><use href="#i-rank"/></svg>Sıralama</button><button data-tab="chat" aria-pressed="false"><svg aria-hidden="true"><use href="#i-chat"/></svg>Sohbet</button><button data-tab="rewards" aria-pressed="false"><svg aria-hidden="true"><use href="#i-gift"/></svg>Ödüller</button><button data-tab="points" aria-pressed="false"><svg aria-hidden="true"><use href="#i-coin"/></svg>Puanlar</button></nav>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const say = t => { $('msg').textContent = t; $('msg').hidden = false; clearTimeout(say.t); say.t = setTimeout(() => $('msg').hidden = true, 4000); };
+let data = { board: {}, questions: [], me: null }, current = null, done, muted = false, audio;
+
+async function api(url, body) {
+  const r = await fetch(url, body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const d = await r.json();
+  if (!r.ok) { say(d.error); throw new Error(d.error); }
+  return d;
+}
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.hidden = s.id !== id);
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === id));
+  $('msg').hidden = true; scrollTo(0, 0);
+  clearInterval(chatTimer); chatKey = null;
+  if (id === 'rewards') loadRewards();
+  if (['rewards', 'points', 'settings'].includes(id)) loadPeople();
+  if (id === 'chat') { loadChat(); chatTimer = setInterval(() => document.hidden || loadChat(), 5000); }
+}
+async function load() {
+  const d = await api('/api/state'), me = d.me;
+  data = { me, questions: d.questions, board: { all: d.board, ...d.periods } };
+  document.body.classList.toggle('out', !me);
+  $('login').hidden = !!me; $('chips').hidden = !me;
+  for (const id of ['goAdd', 'goDel', 'goRecord', 'goBan', 'goClear']) $(id).hidden = !me || me.banned;
+  drawBoard(); glow(me?.unseen);
+  if (!current || !me) render(me ? d.questions[0] : null);
+  if (!me) return;
+  $('me').textContent = me.name;
+  $('pts').textContent = $('balance').textContent = me.points;
+  $('streak').textContent = me.streak;
+  const lit = me.streak ? (me.streak - 1) % 7 + 1 : 0;
+  $('days').replaceChildren(...Array.from({ length: 7 }, (_, i) => el('i', null, i < lit ? 'on' : '')));
+}
+function drawBoard() {
+  $('board').replaceChildren(...(data.board[$('period').value] || []).map((u, i) => {
+    const tr = el('tr');
+    tr.append(el('td', i + 1), el('td', u.name), el('td', u.points + ' puan'));
+    return tr;
+  }));
+}
+function render(q) {
+  current = q || null; done = false;
+  $('play').hidden = !q;
+  $('empty').textContent = q ? '' : data.me?.banned ? 'Bu hesap engellendi.' : data.me ? 'Cevaplayacağın soru kalmadı. Kendi soruların sana sorulmaz.' : 'Soruları görmek için giriş yap.';
+  if (!q) return;
+  play('question');
+  $('next').hidden = true;
+  $('kind').textContent = { text: 'Yazılı soru: sadece tek kelimeyle cevap ver (ek alabilir)', poll: 'Anket: doğru cevabı yok, puan vermez' }[q.type] || '';
+  $('question').textContent = q.text; $('author').textContent = `Gönderen: ${q.author}`;
+  if (q.type === 'text') {
+    const f = el('form', null, 'write'), input = el('input'), go = el('button', 'Cevapla', 'big');
+    input.placeholder = 'Tek kelime'; input.required = true; input.maxLength = 40; input.autocomplete = 'off';
+    f.append(input, go);
+    f.onsubmit = e => { e.preventDefault(); if (/\s/.test(input.value.trim())) return say('Sadece tek kelime yaz.'); answer({ text: input.value }); };
+    $('tiles').replaceChildren(f);
+  } else $('tiles').replaceChildren(...q.options.map((o, i) => {
+    const b = el('button'); b.append(el('b', 'ABCD'[i] + ':'), o);
+    b.onclick = () => answer({ choice: i });
+    return b;
+  }));
+}
+async function answer(given) {
+  if (done) return;
+  done = true; $('msg').hidden = true;
+  const q = current, tiles = [...$('tiles').querySelectorAll('button')], input = $('tiles').querySelector('input');
+  $('tiles').querySelectorAll('button, input').forEach(b => b.disabled = true);
+  try {
+    const r = await api('/api/answer', { id: q.id, ...given });
+    if (r.poll) {
+      const total = r.poll.reduce((a, b) => a + b, 0);
+      tiles.forEach((b, i) => b.append(el('em', ` %${Math.round(r.poll[i] / total * 100)}`)));
+      tiles[given.choice].classList.add('picked');
+      say(r.done ? 'Anket görevi tamamlandı: +5 puan!' : `Anket kaydedildi. Bu ayki görev: ${r.progress}/5`);
+      play(r.done ? 'bonus' : 'right');
+    } else {
+      if (input) input.classList.add(r.right ? 'ok' : 'no');
+      else { tiles[r.correct].classList.add('ok'); if (!r.right) tiles[given.choice].classList.add('no'); }
+      play(r.right ? (r.bonus ? 'bonus' : 'right') : 'wrong');
+      if (r.right) { const g = el('div', `+${1 + r.bonus}`, 'gain'); document.body.append(g); setTimeout(() => g.remove(), 1100); }
+      say(r.right ? (r.bonus ? 'Doğru! +1 puan ve 7 günlük seri: +10!' : 'Doğru! +1 puan') + (r.chest ? ' Yeni sandık kazandın!' : '')
+        : input ? `Yanlış! Doğru cevap: ${r.correct}` : 'Yanlış! Doğrusu yeşil olan.');
+    }
+    load();
+  } finally { $('next').hidden = false; }
+}
+// [notalar, ses tipi, nota süresi]
+const SOUNDS = { click: [[660], 'triangle', .05], question: [[392, 523], 'sine', .09], right: [[523, 659, 784, 1047], 'triangle', .1],
+  wrong: [[220, 175, 130], 'sawtooth', .16], bonus: [[523, 523, 523, 698, 880, 1047], 'square', .11], delete: [[300, 180], 'square', .08], shake: [[140, 180, 140, 200, 150, 220], 'square', .2] };
+function play(name) {
+  if (muted || !audio) return;
+  const [notes, type, step] = SOUNDS[name], vol = type === 'sine' || type === 'triangle' ? .3 : .1;
+  notes.forEach((hz, i) => {
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * step;
+    o.type = type; o.frequency.value = hz;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + step * 2);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + step * 2);
+  });
+}
+// Tarayıcılar sesi ancak ilk dokunuştan sonra açar
+const unlock = () => { audio ||= new AudioContext(); if (audio.state === 'suspended') audio.resume(); };
+document.addEventListener('pointerdown', unlock);
+document.addEventListener('keydown', unlock);
+document.addEventListener('click', e => { if (e.target.closest('button') && !e.target.closest('.tiles')) play('click'); });
+
+async function listQuestions() {
+  const code = $('delCode').value;
+  const { questions } = await api('/api/manage', { code });
+  $('delList').replaceChildren(...questions.map(q => {
+    const card = el('section'), b = el('button', 'Sil');
+    card.append(el('strong', q.text), el('div', `Gönderen: ${q.author}`), b);
+    b.onclick = async () => {
+      if (!confirm('Bu soru silinsin mi?')) return;
+      await api('/api/delete', { code, id: q.id });
+      card.remove(); play('delete'); say('Soru silindi.');
+      if (current?.id === q.id) current = null;
+    };
+    return card;
+  }));
+  if (!questions.length) $('delList').append(el('p', 'Silinecek soru yok.'));
+}
+$('delForm').onsubmit = async e => { e.preventDefault(); $('msg').hidden = true; await listQuestions(); };
+$('goDel').onclick = () => { $('delCode').value = ''; $('delList').replaceChildren(); show('del'); };
+
+function addItem() {
+  if ($('items').children.length >= 50) return say('Tek seferde en fazla 50 soru yüklenebilir.');
+  const f = $('tpl').content.firstElementChild.cloneNode(true);
+  const type = f.querySelector('.type');
+  type.onchange = () => {  // türe göre alanları göster
+    const t = type.value, set = (e, on, required) => { e.hidden = e.disabled = !on; e.required = on && required; };
+    f.querySelectorAll('.opt').forEach((o, i) => set(o, t !== 'text', t === 'choice' || i < 2));
+    set(f.querySelector('.correct'), t === 'choice', true);
+    set(f.querySelector('.answer'), t === 'text', true);
+    f.querySelector('.hint').textContent = { text: 'Cevap tek kelime olmalı. Çözen kişi ek ekleyebilir.', poll: 'C ve D isteğe bağlı.' }[t] || '';
+  };
+  type.onchange();
+  f.querySelector('.del').onclick = () => { if ($('items').children.length > 1) f.remove(); };
+  $('items').append(f);
+}
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const questions = [...$('items').children].map(f => ({ type: f.querySelector('.type').value, text: f.querySelector('.text').value,
+    options: [...f.querySelectorAll('.opt')].map(i => i.value).filter(v => v.trim()), correct: Number(f.querySelector('.correct').value),
+    answer: f.querySelector('.answer').value }));
+  const r = await api('/api/questions', { password: $('pw').value, questions });
+  e.target.reset(); $('items').replaceChildren(); addItem();
+  show('qs'); say(`${r.count} soru oluşturuldu.`); load();
+};
+const restart = () => { current = null; $('msg').hidden = true; load(); };
+$('addItem').onclick = addItem; addItem();
+$('next').onclick = restart;
+$('goAdd').onclick = () => show('add');
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { show(b.dataset.tab); load(); });
+$('period').onchange = drawBoard;
+
+let chatTimer, chatKey = null, action;
+async function loadChat() {
+  if (!data.me) return $('chatBox').replaceChildren(el('p', 'Sohbet için giriş yap.'));
+  try {
+    const { messages, resets } = await api('/api/chat');
+    $('chatInfo').textContent = `Sohbet ${resets} günü sıfırlanır.`;
+    const key = messages.map(m => m.id).join();
+    if (key === chatKey) return;
+    chatKey = key;
+    const box = $('chatBox'), atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+    box.replaceChildren(...messages.map(m => {
+      const d = el('div', null, m.mine ? 'bubble mine' : 'bubble'); d.append(el('b', m.name), el('span', m.text)); return d;
+    }));
+    if (atBottom) box.scrollTop = box.scrollHeight;
+  } catch { clearInterval(chatTimer); }
+}
+$('chatForm').onsubmit = async e => {
+  e.preventDefault();
+  await api('/api/chat', { text: $('chatText').value });
+  $('chatText').value = ''; $('msg').hidden = true; loadChat();
+};
+
+async function admin(extra) {
+  const { users } = await api('/api/admin', { action, code: $('adminCode').value, ...extra });
+  $('adminList').replaceChildren(...users.map(u => {
+    const label = action === 'record' ? 'Rekoru sil' : u.banned ? 'Banı kaldır' : 'Banla';
+    const row = el('section', null, 'person'), b = el('button', label, 'small danger');
+    b.onclick = async () => {
+      if (!confirm(`${u.name}: ${label}?`)) return;
+      await admin({ userId: u.id, ban: !u.banned }); say('İşlem tamam.'); load();
+    };
+    const info = el('span', `${u.name} · ${u.points} puan`);
+    if (u.reports) info.append(el('small', `Bildirim: ${u.reports}`));
+    row.append(info, b);
+    return row;
+  }));
+  if (!users.length) $('adminList').append(el('p', 'Listede kimse yok.'));
+}
+function openAdmin(a) {
+  action = a; show('admin');
+  const [title, hint, go] = { ban: ['Banla', 'Ban Kodu', 'Kişileri göster'], record: ['Rekor Sil', 'Sil Kodu', 'Kişileri göster'],
+    chat: ['Sohbeti Temizle', 'Sil Kodu', 'Sohbeti temizle'] }[a];
+  $('adminTitle').textContent = title; $('adminCode').placeholder = hint; $('adminGo').textContent = go;
+  $('adminCode').value = ''; $('adminList').replaceChildren();
+}
+const glow = n => document.querySelector('[data-tab=rewards]').classList.toggle('glow', n > 0);
+setInterval(async () => { if (data.me && !data.me.banned && !document.hidden) glow((await api('/api/unseen')).unseen); }, 20000);
+const CHEST = { normal: 'Normal', destansi: 'Destansı', efsanevi: 'Efsanevi', mitik: 'Mitik', mistik: 'Mistik' };
+function chestArt(rarity) {
+  const c = el('span', null, 'chest ' + (rarity || 'mystery'));
+  c.append(el('i', null, 'lid'), el('i', null, 'box'), el('i', null, 'lock'));
+  return c;
+}
+async function loadRewards() {
+  const { events, chests, polls } = await api('/api/rewards');
+  const steps = el('div', null, 'days');
+  steps.append(...Array.from({ length: 5 }, (_, i) => el('i', null, i < polls ? 'on' : '')));
+  $('mission').replaceChildren(el('strong', `Aylık anket görevi: ${Math.min(polls, 5)}/5`), steps,
+    el('small', polls >= 5 ? 'Bu ayki görev tamam (+5 puan).' : '5 anket cevapla, 5 puan kazan.'));
+  $('chestList').replaceChildren(...chests.map(h => {
+    const b = el('button', null, 'chest-card');
+    b.append(chestArt(h.rarity), el('b', h.rarity ? `${CHEST[h.rarity]} Sandık` : 'Gizemli Sandık'), el('small', h.source));
+    b.onclick = () => openChest(h);
+    return b;
+  }));
+  if (!chests.length) $('chestList').append(el('p', 'Sandığın yok. Her seri gününde bir sandık kazanırsın.'));
+  $('rewardList').replaceChildren(...events.map(v => {
+    const c = el('section', null, v.seen ? 'person' : 'person fresh');
+    c.append(el('span', `${v.text} · ${v.day}`), el('strong', `+${v.points} puan`));
+    return c;
+  }));
+  if (!events.length) $('rewardList').append(el('p', 'Henüz ödülün yok.'));
+  if (events.some(v => !v.seen)) play('bonus');
+  glow(chests.length);
+}
+async function openChest(h) {
+  const box = el('div', null, 'overlay'), art = chestArt(h.rarity), title = el('h2', 'Açılıyor…'), gain = el('strong'), ok = el('button', 'Topla', 'big');
+  art.classList.add('shaking'); ok.hidden = true; box.append(art, title, gain, ok); document.body.append(box); play('shake');
+  try {
+    const [r] = await Promise.all([api('/api/open', { id: h.id }), new Promise(res => setTimeout(res, 1400))]);
+    art.className = `chest ${r.rarity} open`; box.classList.add('lit', r.rarity);
+    title.textContent = `${CHEST[r.rarity]} Sandık`; gain.textContent = `+${r.points} puan`; ok.hidden = false;
+    play(r.rarity === 'normal' ? 'right' : 'bonus');
+    for (let i = 0; i < 36; i++) {
+      const p = el('i', null, 'spark'), a = Math.random() * 6.283, d = 90 + Math.random() * 170;
+      p.style.setProperty('--x', `${Math.cos(a) * d}px`); p.style.setProperty('--y', `${Math.sin(a) * d}px`);
+      box.append(p);
+    }
+  } catch { box.remove(); return; }
+  ok.onclick = () => { box.remove(); loadRewards(); load(); };
+}
+$('myChest').append(...[...$('giftType').options].map(o => o.cloneNode(true)));
+$('getChest').onclick = async () => {
+  if (!$('pointCode').reportValidity()) return;
+  await api('/api/gift', { code: $('pointCode').value, to: 'me', rarity: $('myChest').value });
+  $('pointCode').value = ''; show('rewards'); say('Sandığın hazır, aç!');
+};
+$('giftForm').onsubmit = async e => {
+  e.preventDefault();
+  const r = await api('/api/gift', { code: $('giftCode').value, to: $('giftWho').value, rarity: $('giftType').value });
+  $('giftCode').value = ''; await loadRewards(); load(); say(`${r.count} kişiye sandık gönderildi.`);
+};
+$('sendForm').onsubmit = async e => {
+  e.preventDefault();
+  await api('/api/send', { pid: Number($('sendWho').value), amount: Number($('sendAmount').value) });
+  e.target.reset(); say('Puan gönderildi.'); load();
+};
+
+const MAIL = 'tomvmfikmtfk@gmail.com', enc = encodeURIComponent;
+const mailBody = () => `Merhaba, ${$('mailAmount').value} puan almak istiyorum.\nOyuncu: ${data.me.name} (no ${data.me.pid})`;
+$('mailForm').onsubmit = e => {
+  e.preventDefault();
+  if (!data.me) return say('Önce giriş yapın.');
+  window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${enc('Puan isteği')}&body=${enc(mailBody())}`, '_blank');
+};
+$('mailApp').onclick = () => {
+  if (!data.me) return say('Önce giriş yapın.');
+  if ($('mailForm').reportValidity()) location.href = `mailto:${MAIL}?subject=${enc('Puan isteği')}&body=${enc(mailBody())}`;
+};
+$('codeForm').onsubmit = async e => {
+  e.preventDefault();
+  const amount = Number($('pointAmount').value);
+  await api('/api/redeem', { code: $('pointCode').value, amount });
+  e.target.reset(); say(`${amount} puan eklendi.`); load();
+};
+
+async function loadPeople() {
+  const { users } = await api('/api/users');
+  const fill = (id, first) => {
+    const keep = $(id).value;
+    $(id).replaceChildren(new Option(...first), ...users.map(u => new Option(u.name, u.pid)));
+    $(id).value = keep || first[1];
+  };
+  fill('sendWho', ['Kime?', '']); fill('giftWho', ['Herkese', 'all']); fill('reportWho', ['Kişi seç', '']);
+}
+$('reportForm').onsubmit = async e => {
+  e.preventDefault();
+  await api('/api/report', { pid: Number($('reportWho').value), reason: $('reportReason').value });
+  e.target.reset(); say('Bildirimin kaydedildi.');
+};
+
+$('goRecord').onclick = () => openAdmin('record');
+$('goBan').onclick = () => openAdmin('ban');
+$('adminForm').onsubmit = async e => {
+  e.preventDefault(); $('msg').hidden = true;
+  if (action !== 'chat') return admin();
+  if (!confirm('Tüm sohbet silinsin mi?')) return;
+  await api('/api/admin', { action, code: $('adminCode').value });
+  $('adminCode').value = ''; say('Sohbet temizlendi.');
+};
+$('goClear').onclick = () => openAdmin('chat');
+$('goSettings').onclick = () => show('settings');
+$('sound').onclick = () => { muted = !muted; $('sound').textContent = muted ? 'Ses: kapalı' : 'Ses: açık'; };
+$('out').onclick = async () => { await api('/api/logout', {}); window.google?.accounts.id.disableAutoSelect(); show('qs'); restart(); };
+window.onload = async () => {
+  load();
+  const { clientId } = await api('/api/config');
+  google.accounts.id.initialize({ client_id: clientId, callback: async r => { await api('/api/login', { credential: r.credential }); restart(); } });
+  google.accounts.id.renderButton($('gbtn'), { size: 'large', text: 'continue_with', locale: 'tr' });
+};
+</script>
+</body>
+</html>
